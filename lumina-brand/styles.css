@@ -1,0 +1,670 @@
+/* ==========================================================================
+   LUMINA — Aquatic Botanical Beauty Design System
+   Color palette derived from LUMINA logo & translucent water cushion
+   Layout rhythm inspired by clean editorial lookbook architecture
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-ivory: #F6F5F0;
+  --bg-pearl: #FBFAF7;
+  --bg-mist: #E9F2F4;
+  --bg-seafoam: #EEF5F2;
+
+  /* LUMINA Logo & Cushion Chromatic Spectrum */
+  --aqua-pale: #D2EBF0;
+  --aqua: #9AD0DD;
+  --aqua-deep: #6EAEC0;
+  --mint-pale: #C7E8E1;
+  --mint: #81C8BA;
+  --sage-pale: #D6E6D2;
+  --sage: #A4C59E;
+  --sage-deep: #7B9E78;
+
+  /* Sunlight & Prism Accents (from caustic reference) */
+  --prism-gold: #F8E8C8;
+  --prism-warm: #F4DEC0;
+  --specular-white: rgba(255, 255, 255, 0.92);
+
+  /* Typography */
+  --ink: #1F2F33;
+  --ink-soft: #4A5E62;
+  --ink-muted: #728589;
+  --border-soft: rgba(110, 174, 192, 0.22);
+  --border-sage: rgba(123, 158, 120, 0.25);
+
+  /* Glassmorphism */
+  --glass-bg: rgba(251, 250, 247, 0.58);
+  --glass-bg-strong: rgba(255, 255, 255, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --shadow-soft: 0 20px 50px rgba(72, 118, 128, 0.10);
+  --shadow-glow: 0 18px 45px rgba(129, 200, 186, 0.22);
+
+  /* Fonts */
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Pretendard Variable', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii & Spacing */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --container-max: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--bg-ivory);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 10%, rgba(154, 208, 221, 0.22), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 88% 22%, rgba(164, 197, 158, 0.18), transparent 62%),
+    radial-gradient(ellipse 75% 50% at 50% 88%, rgba(129, 200, 186, 0.16), transparent 60%);
+  background-attachment: fixed;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Floating Glass Navigation (Sage Reference Architecture)
+   ========================================================================== */
+.nav-wrap {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0 24px;
+  pointer-events: none;
+}
+
+.floating-nav {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 10px 14px 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.44);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 32px rgba(49, 88, 96, 0.08);
+  pointer-events: auto;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.floating-nav.scrolled {
+  background: rgba(251, 250, 247, 0.82);
+  box-shadow: 0 14px 36px rgba(49, 88, 96, 0.12);
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.nav-logo-mark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--ink);
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--aqua-deep), var(--mint), var(--sage-deep));
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(125deg, #6FAEC0 0%, #6BBBAE 55%, #8CB188 100%);
+  box-shadow: 0 6px 18px rgba(110, 174, 192, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  white-space: nowrap;
+}
+
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(110, 174, 192, 0.36);
+  filter: brightness(1.03);
+}
+
+/* ==========================================================================
+   Common Layout & Buttons
+   ========================================================================== */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.section {
+  padding: 96px 0;
+  position: relative;
+}
+
+.section-sm {
+  padding: 64px 0;
+  position: relative;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--aqua-deep);
+  margin-bottom: 14px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--aqua-deep), var(--sage));
+}
+
+.editorial-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 20px;
+}
+
+.editorial-h2-kr {
+  font-family: var(--font-sans);
+  font-size: clamp(1.65rem, 2.8vw, 2.45rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 18px;
+}
+
+.lead-copy {
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+  line-height: 1.75;
+  margin: 0 0 26px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.pill-btn-primary {
+  color: #fff;
+  background: linear-gradient(130deg, #6EAEC0 0%, #6FBBAE 52%, #8FB38B 100%);
+  box-shadow: 0 10px 28px rgba(110, 174, 192, 0.30);
+}
+
+.pill-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(110, 174, 192, 0.40);
+}
+
+.pill-btn-sage {
+  color: #fff;
+  background: linear-gradient(135deg, #86AE8D, #76A79E);
+  box-shadow: 0 8px 22px rgba(123, 158, 120, 0.25);
+}
+
+.pill-btn-sage:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(123, 158, 120, 0.34);
+}
+
+.pill-btn-outline {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(90, 125, 130, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.pill-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.92);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(72, 118, 128, 0.12);
+}
+
+/* ==========================================================================
+   Shimmering Light & Caustic Refraction Effects (3rd Reference Inspiration)
+   ========================================================================== */
+.caustic-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.caustic-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.caustic-overlay-soft {
+  mix-blend-mode: screen;
+  opacity: 0.58;
+}
+
+.caustic-overlay-rich {
+  mix-blend-mode: screen;
+  opacity: 0.78;
+}
+
+/* Specular Prismatic Star Glint (matches top-left sparkle on cushion) */
+.prism-glint {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  z-index: 4;
+  animation: glintPulse 4.2s ease-in-out infinite;
+}
+
+.prism-glint::before,
+.prism-glint::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+}
+
+.prism-glint::before {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 228, 0.98), transparent);
+  box-shadow: 0 0 14px rgba(255, 245, 210, 0.9);
+}
+
+.prism-glint::after {
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, rgba(255, 248, 228, 0.98), transparent);
+  box-shadow: 0 0 14px rgba(210, 240, 250, 0.9);
+}
+
+@keyframes glintPulse {
+  0%, 100% {
+    transform: scale(0.72) rotate(0deg);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.18) rotate(18deg);
+    opacity: 1;
+  }
+}
+
+/* Shimmering Iridescent Sheen Sweep */
+.shimmer-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-card::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -120%;
+  width: 75%;
+  height: 180%;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.36) 45%,
+    rgba(210, 242, 248, 0.42) 52%,
+    rgba(255, 242, 214, 0.32) 58%,
+    transparent 80%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.shimmer-card:hover::after {
+  left: 145%;
+}
+
+/* Concentric Water Ripple Rings */
+.ripple-halo {
+  position: relative;
+}
+
+.ripple-ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px solid rgba(154, 208, 221, 0.45);
+  pointer-events: none;
+  animation: waterExpand 5.5s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.ripple-ring.delay {
+  animation-delay: 2.75s;
+}
+
+@keyframes waterExpand {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Hero Architecture (Sage Editorial Format)
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 120px;
+  padding-bottom: 44px;
+  overflow: hidden;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(235, 244, 246, 0.25) 0%,
+    rgba(195, 226, 232, 0.14) 45%,
+    rgba(246, 245, 240, 0.88) 95%,
+    var(--bg-ivory) 100%
+  );
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 3;
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.hero-giant-title {
+  font-family: var(--font-display);
+  font-size: clamp(4.8rem, 15.5vw, 13.5rem);
+  font-weight: 500;
+  line-height: 0.84;
+  letter-spacing: 0.04em;
+  margin: 0;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Giant "new" Watermark Section (Bottom of Sage Reference)
+   ========================================================================== */
+.watermark-section {
+  position: relative;
+  padding: 96px 0 110px;
+  overflow: hidden;
+}
+
+.giant-watermark {
+  font-family: var(--font-display);
+  font-size: clamp(7.5rem, 23vw, 20rem);
+  font-weight: 600;
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, rgba(154, 208, 221, 0.42), rgba(129, 200, 186, 0.36), rgba(164, 197, 158, 0.42));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-align: center;
+  margin: 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Placeholder & Editorial Guide Styling (For Page 1: Brand Introduction)
+   ========================================================================== */
+.guide-slot {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(14px);
+  border: 1.5px dashed rgba(110, 174, 192, 0.48);
+  border-radius: var(--radius-md);
+  padding: 26px 28px;
+  position: relative;
+  box-shadow: 0 12px 32px rgba(72, 118, 128, 0.06);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.guide-slot:hover {
+  border-color: rgba(110, 174, 192, 0.85);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.guide-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #2A5B66;
+  background: linear-gradient(120deg, var(--aqua-pale), var(--mint-pale));
+  margin-bottom: 12px;
+}
+
+.guide-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.guide-desc {
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.7;
+}
+
+.guide-checklist {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px dashed rgba(110, 174, 192, 0.3);
+  display: grid;
+  gap: 7px;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.guide-checklist li::before {
+  content: "• ";
+  color: var(--mint);
+  font-weight: 700;
+}
+
+.visual-placeholder-frame {
+  border-radius: var(--radius-lg);
+  border: 1.5px dashed rgba(123, 158, 120, 0.45);
+  background: linear-gradient(145deg, rgba(210, 235, 240, 0.45), rgba(214, 230, 210, 0.38));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  padding: 48px 0 56px;
+  border-top: 1px solid rgba(110, 174, 192, 0.18);
+  background: rgba(246, 245, 240, 0.72);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.footer-note {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Reveal Animation
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .prism-glint,
+  .ripple-ring {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+  .section {
+    padding: 68px 0;
+  }
+  .hero {
+    min-height: 76vh;
+  }
+}

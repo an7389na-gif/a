@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMINA — Transparent Airless Cushion Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+
+    /* Navbar Crisp Emblem */
+    .nav-logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(210, 235, 240, 0.72));
+      border: 1px solid rgba(110, 174, 192, 0.35);
+      box-shadow: 0 4px 12px rgba(72, 118, 128, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Editorial Hero */
+    .cushion-hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: 124px;
+      padding-bottom: 36px;
+      overflow: hidden;
+    }
+
+    .cushion-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .cushion-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 68% 35%;
+      filter: saturate(0.95) brightness(1.02);
+    }
+
+    .cushion-hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(235, 245, 247, 0.72) 0%, rgba(235, 245, 247, 0.25) 45%, rgba(255, 255, 255, 0) 75%),
+        linear-gradient(180deg, rgba(210, 235, 240, 0.2) 0%, rgba(246, 245, 240, 0.05) 55%, rgba(246, 245, 240, 0.94) 97%, var(--bg-ivory) 100%);
+    }
+
+    .hero-top-tag {
+      position: relative;
+      z-index: 3;
+      max-width: 470px;
+      margin-bottom: 24px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 12px 30px rgba(72, 118, 128, 0.08);
+    }
+
+    .cushion-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4.8rem, 16vw, 13.8rem);
+      font-weight: 500;
+      line-height: 0.82;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 12px 40px rgba(102, 166, 180, 0.25);
+      margin: 0;
+      position: relative;
+      z-index: 3;
+      user-select: none;
+    }
+
+    /* Section 1: Asymmetric Product Signature Intro */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .product-orb-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .product-orb-frame {
+      position: relative;
+      width: min(460px, 100%);
+      aspect-ratio: 4 / 4.6;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow:
+        0 28px 64px rgba(82, 135, 148, 0.2),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+      background: var(--bg-mist);
+    }
+
+    .product-orb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-orb-frame:hover img {
+      transform: scale(1.07);
+    }
+
+    .floating-caption-pill {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 4;
+    }
+
+    /* Section 2: Calm Caustic Refraction Stage */
+    .caustic-feature-box {
+      position: relative;
+      border-radius: 36px;
+      padding: 54px 44px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(184, 222, 230, 0.72), transparent 55%),
+        radial-gradient(circle at 78% 72%, rgba(164, 197, 158, 0.46), transparent 58%),
+        radial-gradient(circle at 52% 48%, rgba(255, 246, 228, 0.62), transparent 52%),
+        linear-gradient(135deg, #E2F0F3 0%, #DCEEE9 52%, #E8F0E1 100%);
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      box-shadow: 0 26px 65px rgba(82, 138, 150, 0.14);
+    }
+
+    .caustic-feature-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr 0.95fr 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .caustic-center-cut {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      aspect-ratio: 3 / 3.7;
+      box-shadow:
+        0 20px 48px rgba(59, 108, 120, 0.2),
+        0 0 32px rgba(255, 246, 224, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .caustic-center-cut img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+    }
+
+    .prism-spec-card {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 26px rgba(72, 118, 128, 0.07);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .prism-spec-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .prism-spec-num {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      background: linear-gradient(120deg, #5F9FB2, #5BA899);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    /* Section 3: Interactive 3D WebGL Cushion + Concise Keywords & Description */
+    .turntable-section-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+
+    .studio-3d-card {
+      position: relative;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 46% 36%, #D7EAF0 0%, #BDD9E4 50%, #9EC2D0 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 540px;
+      overflow: hidden;
+    }
+
+    .studio-3d-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 440px;
+      width: 100%;
+    }
+
+    .studio-3d-canvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .studio-3d-canvas:active {
+      cursor: grabbing;
+    }
+
+    .studio-3d-badge {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #245762;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+
+    .studio-3d-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(120deg, #6EAEC0, #81C8BA, #A4C59E);
+      box-shadow: 0 0 8px rgba(110, 174, 192, 0.55);
+    }
+
+    .studio-3d-hint {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      z-index: 4;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(10px);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .studio-3d-controls {
+      position: relative;
+      z-index: 5;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .ctrl-3d-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(110, 174, 192, 0.32);
+      background: rgba(255, 255, 255, 0.88);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .ctrl-3d-btn:hover {
+      border-color: var(--aqua-deep);
+      background: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(72, 118, 128, 0.12);
+    }
+
+    .ctrl-3d-btn.is-active,
+    .ctrl-3d-btn.ctrl-primary {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(125deg, #6EAEC0, #6FBBAE, #8EB28B);
+      box-shadow: 0 6px 16px rgba(110, 174, 192, 0.26);
+    }
+
+    .turntable-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .feature-box {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 26px;
+      padding: 30px 32px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .keyword-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .en-keyword-pill {
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #245762;
+      background: linear-gradient(125deg, rgba(210, 235, 240, 0.78), rgba(199, 232, 225, 0.72));
+      border: 1px solid rgba(110, 174, 192, 0.28);
+    }
+
+    /* Section 4: Product Detail Image Gallery (Matching Annotated Sketch) */
+    .detail-gallery-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .detail-gallery-grid {
+      display: grid;
+      grid-template-columns: 0.98fr 1.02fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .detail-card-tall {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #DCE8EE;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-soft);
+      min-height: 620px;
+    }
+
+    .detail-card-tall img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .detail-card-tall:hover img {
+      transform: scale(1.03);
+    }
+
+    .detail-right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .detail-angle-card {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #DCE8EE;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-soft);
+      aspect-ratio: 1 / 0.88;
+    }
+
+    .angle-slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.02);
+      transition: opacity 0.42s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .angle-slide-img.is-active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .detail-float-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 4;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+
+    .angle-nav-bar {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 24px rgba(58, 96, 108, 0.12);
+    }
+
+    .angle-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .angle-tab-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .angle-tab-btn:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .angle-tab-btn.active {
+      color: #fff;
+      background: linear-gradient(125deg, #6EAEC0, #6FBBAE, #8EB28B);
+      box-shadow: 0 4px 12px rgba(110, 174, 192, 0.28);
+    }
+
+    .angle-arrows {
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .angle-arrow-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(110, 174, 192, 0.32);
+      background: rgba(255, 255, 255, 0.92);
+      color: #245762;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .angle-arrow-btn:hover {
+      background: #fff;
+      transform: scale(1.06);
+    }
+
+    .detail-refill-card {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-soft);
+      flex: 1;
+      min-height: 245px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 22px;
+    }
+
+    .detail-refill-card img {
+      width: 100%;
+      height: 100%;
+      max-height: 255px;
+      object-fit: contain;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .detail-refill-card:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Section 5: Bottom "new" + Foundation-Only Shade Swatch Switcher */
+    .shade-showcase-card {
+      max-width: 1040px;
+      margin: -38px auto 0;
+      position: relative;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 32px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 42px;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .shade-preview-box {
+      position: relative;
+      border-radius: 24px;
+      padding: 24px;
+      background: linear-gradient(145deg, rgba(210, 235, 240, 0.55), rgba(214, 230, 210, 0.45));
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      text-align: center;
+    }
+
+    .shade-preview-img {
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 18px 36px rgba(72, 118, 128, 0.16);
+      background: #DAE6E8;
+    }
+
+    /* Stacked foundation-only swatch layers: studio lighting stays 100% locked */
+    .shade-swatch-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      pointer-events: none;
+    }
+
+    .shade-swatch-layer.is-active {
+      opacity: 1;
+    }
+
+    .swatch-selector {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0 26px;
+    }
+
+    .shade-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 15px 11px 11px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(110, 174, 192, 0.28);
+      background: rgba(255, 255, 255, 0.76);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.25s ease;
+    }
+
+    .shade-btn:hover {
+      border-color: var(--aqua-deep);
+      transform: translateY(-1px);
+    }
+
+    .shade-btn.active {
+      border-color: #5F9FB2;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(95, 159, 178, 0.18);
+    }
+
+    .shade-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.65);
+      flex-shrink: 0;
+    }
+
+    .toast-note {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: #2D6E68;
+      font-weight: 500;
+      min-height: 22px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast-note.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 980px) {
+      .intro-grid,
+      .caustic-feature-grid,
+      .turntable-section-grid,
+      .detail-gallery-grid,
+      .shade-showcase-card {
+        grid-template-columns: 1fr;
+      }
+      .caustic-feature-box {
+        padding: 36px 24px;
+      }
+      .studio-3d-card {
+        min-height: 460px;
+      }
+      .studio-3d-viewport {
+        min-height: 360px;
+      }
+      .detail-card-tall {
+        min-height: 420px;
+      }
+      .swatch-selector {
+        grid-template-columns: 1fr;
+      }
+      .shade-showcase-card {
+        padding: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Glass Navigation -->
+  <div class="nav-wrap">
+    <nav class="floating-nav" aria-label="Primary Navigation">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-logo-badge">
+          <svg width="22" height="22" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="navDropCrisp2" x1="6" y1="3" x2="30" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6CBBD0" />
+                <stop offset="55%" stop-color="#57B5A4" />
+                <stop offset="100%" stop-color="#84B580" />
+              </linearGradient>
+            </defs>
+            <path d="M18 3C18 3 8 15 8 22.2C8 27.9 12.5 32.5 18 32.5C23.5 32.5 28 27.9 28 22.2C28 15 18 3 18 3Z" fill="url(#navDropCrisp2)" />
+            <path d="M27.2 14.2C20.2 14.2 15.2 19.3 15.2 26.4C21.6 26.4 27.2 21 27.2 14.2Z" fill="#7AC8A8" fill-opacity="0.92" />
+            <path d="M16 28C18.5 23.5 22 19.5 26 16" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>LUMINA</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">← 브랜드 소개</a></li>
+        <li><a href="#overview" class="active">Overview</a></li>
+        <li><a href="#rotate">3D Cushion</a></li>
+        <li><a href="#detail-gallery">Detail</a></li>
+        <li><a href="#shades">Shades</a></li>
+      </ul>
+
+      <a href="#shades" class="nav-cta">
+        <span>쉐이드 보기</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- =======================================================================
+       HERO: Editorial Portrait + Calm Caustic Light
+       ======================================================================= -->
+  <header class="cushion-hero caustic-stage">
+    <div class="cushion-hero-bg">
+      <img src="assets/hero-skin.jpg" alt="맑고 투명한 수분광 피부 LUMINA 화보" />
+    </div>
+    <canvas class="caustic-canvas caustic-overlay-soft" data-caustic-mode="soft" aria-hidden="true"></canvas>
+    <div class="prism-glint" style="top: 28%; right: 22%;"></div>
+
+    <div class="hero-inner">
+      <div class="hero-top-tag reveal">
+        <span class="eyebrow" style="margin-bottom: 6px;">DEBUT EDITION · TRANSPARENT AIRLESS CUSHION</span>
+        <p style="margin: 0; font-size: 0.96rem; color: var(--ink);">
+          <strong>루미나 투명 리필 에어리스 쿠션</strong> —<br />
+          잔량까지 투명하게 보이는 설계, 이슬처럼 맑게 밝혀주는 본연의 빛
+        </p>
+      </div>
+
+      <h1 class="cushion-hero-title">LUMINA</h1>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       SECTION 1: Asymmetric Product Signature Intro
+       ======================================================================= -->
+  <section id="overview" class="section">
+    <div class="container intro-grid">
+      <div class="reveal">
+        <span class="eyebrow">01 · TRANSPARENT AIRLESS CUSHION</span>
+        <h2 class="editorial-h2">
+          New philosophy<br />of water-light glow
+        </h2>
+        <h3 class="editorial-h2-kr" style="font-size: 1.4rem; font-weight: 500; color: var(--ink-soft);">
+          숨김없는 투명 구조, 피부 본연의 빛을 밝히는 쿠션
+        </h3>
+        <p class="lead-copy">
+          기존 스펀지 쿠션의 한계였던 <strong>‘잔량 예측 불가’</strong>와 <strong>‘비위생적 보관’</strong>을 해결한
+          LUMINA의 투명 리필형 에어리스 쿠션입니다.
+        </p>
+        <p class="lead-copy" style="font-size: 0.94rem;">
+          스펀지 없이 외부 공기를 차단하는 측면 버튼식 진공 펌핑으로 내용물의 건조와 산화를 막고,
+          투명 리필 케이스 측면의 눈금으로 남은 양을 육안으로 바로 확인할 수 있습니다.
+        </p>
+
+        <div style="margin-top: 28px;">
+          <a href="index.html" class="pill-btn pill-btn-outline">
+            <span>← 브랜드 페이지로</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="product-orb-stage reveal">
+        <div class="product-orb-frame ripple-halo shimmer-card">
+          <div class="ripple-ring"></div>
+          <div class="ripple-ring delay"></div>
+          <div class="prism-glint" style="top: 24%; left: 32%;"></div>
+          <img src="assets/lumina-cushion.jpg" alt="LUMINA 투명 에어리스 쿠션 외관" />
+          <div class="floating-caption-pill">
+            <div>
+              <span style="display: block; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--aqua-deep); font-weight: 700;">
+                TRANSPARENT AIRLESS · SPF 50+
+              </span>
+              <strong style="font-size: 0.92rem; color: var(--ink);">LUMINA Airless Cushion</strong>
+            </div>
+            <span style="font-size: 0.82rem; font-weight: 600; color: var(--sage-deep);">15g · Side Refill</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 2: Gentle & Calm Water Caustic Light Stage
+       ======================================================================= -->
+  <section id="light" class="section-sm">
+    <div class="container">
+      <div class="caustic-feature-box caustic-stage reveal">
+        <canvas class="caustic-canvas caustic-overlay-soft" data-caustic-mode="rich" aria-hidden="true"></canvas>
+
+        <div style="position: relative; z-index: 3; text-align: center; max-width: 640px; margin: 0 auto 38px;">
+          <span class="eyebrow" style="justify-content: center;">02 · CALM WATER-LIGHT REFRACTION</span>
+          <h2 class="editorial-h2-kr" style="margin-bottom: 10px;">
+            물결 위에서 잔잔히 일렁이는 빛의 프리즘
+          </h2>
+          <p style="margin: 0; font-size: 0.95rem; color: var(--ink-soft);">
+            청아하고 맑은 이슬처럼 과하지 않게 빛나는 투명함과 정직한 에어리스 구조를 함께 담았습니다.
+          </p>
+        </div>
+
+        <div class="caustic-feature-grid">
+          <div style="display: grid; gap: 20px;">
+            <div class="prism-spec-card shimmer-card">
+              <div class="prism-spec-num">Airless</div>
+              <h3 style="margin: 0 0 6px; font-size: 1rem; color: var(--ink);">측면 버튼식 정량 토출</h3>
+              <p style="margin: 0; font-size: 0.86rem; color: var(--ink-soft);">
+                측면 푸시 버튼을 누르면 내부 챔버에 진공 압력이 가해져 상단 미세 홀로 1회 사용량이 토출됩니다.
+              </p>
+            </div>
+            <div class="prism-spec-card shimmer-card">
+              <div class="prism-spec-num">100%–0</div>
+              <h3 style="margin: 0 0 6px; font-size: 1rem; color: var(--ink);">직관적 잔량 눈금</h3>
+              <p style="margin: 0; font-size: 0.86rem; color: var(--ink-soft);">
+                리필 케이스 측면에 단계별 눈금을 적용해 남은 파운데이션 양과 교체 시기를 정확히 예측합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="caustic-center-cut shimmer-card">
+            <img src="assets/lumina-cushion.jpg" alt="잔잔한 물결 위의 LUMINA 쿠션" />
+          </div>
+
+          <div style="display: grid; gap: 20px;">
+            <div class="prism-spec-card shimmer-card">
+              <div class="prism-spec-num">PETG</div>
+              <h3 style="margin: 0 0 6px; font-size: 1rem; color: var(--ink);">UV 차단 투명 리필 케이스</h3>
+              <p style="margin: 0; font-size: 0.86rem; color: var(--ink-soft);">
+                투명 소재로 내부 피스톤 위치를 바로 확인하면서도 UV 차단 처리로 제형 변질을 방지합니다.
+              </p>
+            </div>
+            <div class="prism-spec-card shimmer-card">
+              <div class="prism-spec-num">Clean</div>
+              <h3 style="margin: 0 0 6px; font-size: 1rem; color: var(--ink);">스펀지 없는 위생적 밀폐</h3>
+              <p style="margin: 0; font-size: 0.86rem; color: var(--ink-soft);">
+                외부 공기 유입을 차단하는 밀폐 에어리스 구조로 건조·산화 없이 마지막까지 깔끔하게 사용합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 3: Interactive 3D WebGL Cushion + Concise Keywords & Description
+       ======================================================================= -->
+  <section id="rotate" class="section">
+    <div class="container turntable-section-grid">
+      <!-- Left: Live Interactive 3D Cushion (WebGL Procedural Model) -->
+      <div class="studio-3d-card caustic-stage reveal">
+        <canvas class="caustic-canvas caustic-overlay-soft" data-caustic-mode="soft" aria-hidden="true"></canvas>
+
+        <div class="studio-3d-viewport">
+          <div class="studio-3d-badge">
+            <span class="studio-3d-dot"></span>
+            <span>INTERACTIVE 3D CUSHION</span>
+          </div>
+          <div class="studio-3d-hint">드래그 회전 · 휠 확대</div>
+          <canvas
+            id="cushion3dCanvas"
+            class="studio-3d-canvas"
+            aria-label="LUMINA 투명 리필 에어리스 쿠션 3D 인터랙티브 뷰어"
+          ></canvas>
+        </div>
+
+        <div class="studio-3d-controls" role="toolbar" aria-label="3D 쿠션 작동 컨트롤">
+          <button type="button" id="btn3dLid" class="ctrl-3d-btn">뚜껑 열기</button>
+          <button type="button" id="btn3dRefill" class="ctrl-3d-btn">리필 분리</button>
+          <button type="button" id="btn3dPump" class="ctrl-3d-btn">측면 펌핑</button>
+          <button type="button" id="btn3dExplode" class="ctrl-3d-btn">분해뷰</button>
+          <button type="button" id="btn3dReset" class="ctrl-3d-btn">원위치</button>
+        </div>
+      </div>
+
+      <!-- Right Top & Bottom Boxes: Reduced Keywords + Design Description -->
+      <div class="turntable-right-col reveal">
+        <div class="feature-box">
+          <span class="eyebrow">03 · KEY FUNCTIONAL KEYWORDS</span>
+          <h2 class="editorial-h2" style="font-size: clamp(1.9rem, 3vw, 2.55rem); margin-bottom: 10px;">
+            Transparent Airless<br />Engineering
+          </h2>
+          <div class="keyword-grid">
+            <span class="en-keyword-pill">SIDE-BUTTON AIRLESS</span>
+            <span class="en-keyword-pill">TRANSPARENT REFILL</span>
+            <span class="en-keyword-pill">MICRO-HOLE PLATE</span>
+          </div>
+        </div>
+
+        <div class="feature-box" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+          <span class="guide-badge" style="align-self: flex-start;">PRODUCT DESIGN · 구조 설명</span>
+          <h3 style="margin: 0 0 12px; font-size: 1.24rem; color: var(--ink);">
+            잔량까지 투명하게 설계한 에어리스 쿠션
+          </h3>
+          <p class="lead-copy" style="font-size: 0.95rem; margin-bottom: 14px;">
+            외장부터 내부 리필 카트리지까지 맑고 투명한 구조로 설계되어, 쿠션 뚜껑을 열었을 때 보이는 미세 홀 플레이트와 측면에 결합되는 리필의 내부 상태가 한눈에 들어옵니다.
+          </p>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.75;">
+            좌측 3D 쿠션을 직접 돌려보며 뚜껑 개폐, 측면 슬라이드 리필 분리, 스프링 펌핑 토출, 분해 구조까지 입체적으로 확인해 보세요.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 4: 쿠션 상세이미지 Gallery (Top View + Multi-Angle + Refill Exploded)
+       ======================================================================= -->
+  <section id="detail-gallery" class="section-sm">
+    <div class="container">
+      <div class="detail-gallery-header reveal">
+        <div>
+          <span class="eyebrow">04 · PRODUCT DETAIL GALLERY</span>
+          <h2 class="editorial-h2-kr" style="margin-bottom: 0;">
+            쿠션 상세이미지
+          </h2>
+        </div>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--ink-soft); max-width: 440px;">
+          투명 아크릴 본체의 다양한 각도 디테일과 측면 에어리스 리필 카트리지의 정교한 내부 구성을 확인해 보세요.
+        </p>
+      </div>
+
+      <div class="detail-gallery-grid">
+        <!-- Left Tall Image ①: Top-Down Cushion on Water -->
+        <div class="detail-card-tall shimmer-card reveal">
+          <span class="detail-float-tag">01 · Top View · Crystal Leaf Compact</span>
+          <img
+            src="assets/cushion-detail-top.jpg"
+            alt="LUMINA 투명 에어리스 쿠션 탑뷰 상세이미지"
+          />
+        </div>
+
+        <!-- Right Stacked Column: Top Multi-Angle Cushion Showcase + Bottom Refill Exploded Photo -->
+        <div class="detail-right-stack">
+          <!-- Top Right Square: Multi-Angle Cushion Detail Viewer -->
+          <div class="detail-angle-card shimmer-card reveal" id="angleGalleryCard">
+            <span class="detail-float-tag" id="angleCaptionTag">02 · 45° Side Angle</span>
+
+            <img
+              src="assets/cushion-detail-side.jpg"
+              alt="LUMINA 쿠션 45도 측면 앵글 상세이미지"
+              class="angle-slide-img is-active"
+              data-angle-idx="0"
+              data-label="02 · 45° Side Angle"
+            />
+            <img
+              src="assets/cushion-detail-open.jpg"
+              alt="LUMINA 쿠션 오픈 내부 미세 홀 플레이트 상세이미지"
+              class="angle-slide-img"
+              data-angle-idx="1"
+              data-label="02 · Open Micro-Hole View"
+            />
+            <img
+              src="assets/lumina-cushion.jpg"
+              alt="LUMINA 쿠션 물결 위 오브제 앵글 상세이미지"
+              class="angle-slide-img"
+              data-angle-idx="2"
+              data-label="02 · Water Ripple Angle"
+            />
+
+            <div class="angle-nav-bar">
+              <div class="angle-tabs" role="tablist" aria-label="쿠션 상세 각도 선택">
+                <button type="button" class="angle-tab-btn active" data-target="0" role="tab" aria-selected="true">45° 측면</button>
+                <button type="button" class="angle-tab-btn" data-target="1" role="tab" aria-selected="false">오픈 내부</button>
+                <button type="button" class="angle-tab-btn" data-target="2" role="tab" aria-selected="false">워터 앵글</button>
+              </div>
+              <div class="angle-arrows">
+                <button type="button" class="angle-arrow-btn" id="anglePrev" aria-label="이전 각도">‹</button>
+                <button type="button" class="angle-arrow-btn" id="angleNext" aria-label="다음 각도">›</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Right Wide: Exploded Transparent Side Refill Cartridge -->
+          <div class="detail-refill-card shimmer-card reveal">
+            <span class="detail-float-tag" style="background: rgba(244, 249, 250, 0.88);">
+              03 · Airless Refill Cartridge · 분해 구조
+            </span>
+            <img
+              src="assets/refill-exploded.jpg"
+              alt="투명 에어리스 리필 카트리지 펌프 스프링 및 케이스 분해 상세이미지"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 5: Giant "new" Watermark + Foundation-Only Shade Swatch Switcher
+       ======================================================================= -->
+  <section id="shades" class="watermark-section caustic-stage">
+    <canvas class="caustic-canvas caustic-overlay-soft" data-caustic-mode="soft" aria-hidden="true"></canvas>
+
+    <div class="container" style="position: relative; z-index: 2;">
+      <p class="giant-watermark" aria-hidden="true">new</p>
+
+      <div class="shade-showcase-card reveal">
+        <!-- Left: Liquid Foundation Swatch (Fixed studio lighting — ONLY foundation pigment changes) -->
+        <div class="shade-preview-box">
+          <div class="shade-preview-img shimmer-card">
+            <img
+              src="assets/swatch-17.jpg"
+              alt="17 Fair Dew 파운데이션 제형 컬러"
+              class="shade-swatch-layer"
+              data-shade-key="17"
+            />
+            <img
+              src="assets/swatch-19.jpg"
+              alt="19 Porcelain Mist 파운데이션 제형 컬러"
+              class="shade-swatch-layer"
+              data-shade-key="19"
+            />
+            <img
+              src="assets/swatch-21.jpg"
+              alt="21 Ivory Petal 파운데이션 제형 컬러"
+              class="shade-swatch-layer is-active"
+              data-shade-key="21"
+            />
+            <img
+              src="assets/swatch-23.jpg"
+              alt="23 Warm Sand 파운데이션 제형 컬러"
+              class="shade-swatch-layer"
+              data-shade-key="23"
+            />
+          </div>
+          <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; text-align: left; gap: 12px;">
+            <div>
+              <span id="shadeCode" style="display: block; font-size: 0.75rem; letter-spacing: 0.12em; color: var(--aqua-deep); font-weight: 700;">
+                SHADE 21 · BEST SELLER
+              </span>
+              <strong id="shadeName" style="font-size: 1.05rem; color: var(--ink);">21 Ivory Petal (아이보리 페탈)</strong>
+            </div>
+            <span id="shadeToneBadge" class="guide-badge" style="margin: 0;">Neutral Light</span>
+          </div>
+        </div>
+
+        <!-- Right: 4 Realistic Korean Skin-Tone Foundation Shades -->
+        <div>
+          <span class="eyebrow">05 · SHADE SPECTRUM</span>
+          <h2 class="editorial-h2-kr" style="margin-bottom: 10px;">
+            피부 톤에 맑게 스며드는 4가지 쉐이드
+          </h2>
+          <p id="shadeDesc" class="lead-copy" style="font-size: 0.94rem; margin-bottom: 8px;">
+            노란기와 붉은기를 자연스럽게 정돈해 주는 맑은 뉴트럴 아이보리 톤으로, 피부 본연의 빛을 화사하게 밝혀줍니다.
+          </p>
+
+          <div class="swatch-selector" role="group" aria-label="파운데이션 쿠션 호수 선택">
+            <button
+              type="button"
+              class="shade-btn"
+              data-shade="17"
+              data-code="SHADE 17 · FAIR BRIGHT"
+              data-name="17 Fair Dew (페어 듀)"
+              data-badge="Bright Fair"
+              data-desc="맑고 깨끗한 상아빛이 화사하게 어우러지는 밝은 17호 포슬린 아이보리 피부 톤입니다."
+            >
+              <span class="shade-circle" style="background: #F2DFCE;"></span>
+              <span>17 Fair Dew</span>
+            </button>
+
+            <button
+              type="button"
+              class="shade-btn"
+              data-shade="19"
+              data-code="SHADE 19 · ROSY PORCELAIN"
+              data-name="19 Porcelain Mist (포슬린 미스트)"
+              data-badge="Light Rosy"
+              data-desc="자연스러운 핑크 베이지 언더톤이 생기 있는 혈색을 더해주는 19호 라이트 로지 피부 톤입니다."
+            >
+              <span class="shade-circle" style="background: #EED3C5;"></span>
+              <span>19 Porcelain Mist</span>
+            </button>
+
+            <button
+              type="button"
+              class="shade-btn active"
+              data-shade="21"
+              data-code="SHADE 21 · BEST SELLER"
+              data-name="21 Ivory Petal (아이보리 페탈)"
+              data-badge="Neutral Light"
+              data-desc="노란기와 붉은기를 자연스럽게 정돈해 주는 맑은 뉴트럴 아이보리 톤으로, 피부 본연의 빛을 화사하게 밝혀줍니다."
+            >
+              <span class="shade-circle" style="background: #E5C6AD;"></span>
+              <span>21 Ivory Petal</span>
+            </button>
+
+            <button
+              type="button"
+              class="shade-btn"
+              data-shade="23"
+              data-code="SHADE 23 · WARM BEIGE"
+              data-name="23 Warm Sand (웜 샌드)"
+              data-badge="Natural Warm"
+              data-desc="차분하고 건강한 윤기를 선사하는 내추럴 베이지 톤으로, 자연스러운 커버를 원하는 23호에 적합합니다."
+            >
+              <span class="shade-circle" style="background: #CDA88A;"></span>
+              <span>23 Warm Sand</span>
+            </button>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <button type="button" id="wishlistBtn" class="pill-btn pill-btn-primary">
+              <span>선택 쉐이드 담기</span>
+              <span aria-hidden="true">✦</span>
+            </button>
+            <a href="index.html" class="pill-btn pill-btn-outline">
+              <span>← 브랜드 소개 페이지로</span>
+            </a>
+          </div>
+          <div id="toastNote" class="toast-note" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="nav-brand" style="font-size: 1.1rem;">
+        <span>LUMINA</span>
+      </div>
+      <div class="footer-note">
+        Page 02 · Transparent Airless Cushion Showcase — <a href="index.html" style="text-decoration: underline; color: var(--aqua-deep);">← 브랜드 소개 페이지 보기</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="caustics.js"></script>
+  <script src="cushion3d.js"></script>
+  <script>
+    (function () {
+      /* 1. Initialize Interactive 3D WebGL Cushion */
+      if (typeof window.initLuminaCushion3D === 'function') {
+        window.initLuminaCushion3D(document.getElementById('cushion3dCanvas'), {
+          lid: document.getElementById('btn3dLid'),
+          refill: document.getElementById('btn3dRefill'),
+          pump: document.getElementById('btn3dPump'),
+          explode: document.getElementById('btn3dExplode'),
+          photo: document.getElementById('btn3dReset'),
+        });
+      }
+
+      /* 2. Multi-Angle Product Detail Gallery Switcher */
+      const angleSlides = document.querySelectorAll('.angle-slide-img');
+      const angleTabs = document.querySelectorAll('.angle-tab-btn');
+      const angleCaptionTag = document.getElementById('angleCaptionTag');
+      const anglePrev = document.getElementById('anglePrev');
+      const angleNext = document.getElementById('angleNext');
+      let currentAngle = 0;
+
+      function setAngle(idx) {
+        currentAngle = (idx + angleSlides.length) % angleSlides.length;
+        angleSlides.forEach((img, i) => {
+          const active = i === currentAngle;
+          img.classList.toggle('is-active', active);
+          if (active && angleCaptionTag) {
+            angleCaptionTag.textContent = img.dataset.label || '';
+          }
+        });
+        angleTabs.forEach((tab, i) => {
+          const active = i === currentAngle;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
+
+      angleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => setAngle(Number(tab.dataset.target)));
+      });
+      if (anglePrev) anglePrev.addEventListener('click', () => setAngle(currentAngle - 1));
+      if (angleNext) angleNext.addEventListener('click', () => setAngle(currentAngle + 1));
+
+      /* 3. Foundation-Only Shade Swatch Switcher (Fixed Lighting) */
+      const buttons = document.querySelectorAll('.shade-btn');
+      const swatchLayers = document.querySelectorAll('.shade-swatch-layer');
+      const shadeCode = document.getElementById('shadeCode');
+      const shadeName = document.getElementById('shadeName');
+      const shadeBadge = document.getElementById('shadeToneBadge');
+      const shadeDesc = document.getElementById('shadeDesc');
+      const wishlistBtn = document.getElementById('wishlistBtn');
+      const toastNote = document.getElementById('toastNote');
+      let currentShade = '21 Ivory Petal (아이보리 페탈)';
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const shadeKey = btn.dataset.shade;
+          currentShade = btn.dataset.name;
+          shadeCode.textContent = btn.dataset.code;
+          shadeName.textContent = btn.dataset.name;
+          shadeBadge.textContent = btn.dataset.badge;
+          shadeDesc.textContent = btn.dataset.desc;
+
+          swatchLayers.forEach((layer) => {
+            layer.classList.toggle('is-active', layer.dataset.shadeKey === shadeKey);
+          });
+          toastNote.classList.remove('show');
+        });
+      });
+
+      wishlistBtn.addEventListener('click', () => {
+        toastNote.textContent = `✓ ${currentShade} 컬러가 선택되었습니다.`;
+        toastNote.classList.add('show');
+      });
+
+      /* 4. Navbar Scroll-Spy Active Link */
+      const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+      const trackedSections = Array.from(navLinks)
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && trackedSections.length) {
+        const spyObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = '#' + entry.target.id;
+                navLinks.forEach((a) => {
+                  a.classList.toggle('active', a.getAttribute('href') === id);
+                });
+              }
+            });
+          },
+          { rootMargin: '-32% 0px -52% 0px', threshold: 0.05 }
+        );
+        trackedSections.forEach((sec) => spyObs.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>
